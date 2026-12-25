@@ -9,12 +9,16 @@ const choices = [
   { value: false, label: "Didn't" },
 ];
 
+type Comment = (typeof example.comments)[number];
+
+const agrees = (comment: Comment, answer: boolean) => answer === (comment.verdict === "caught");
+
 /** The example from the grader's project, to try by hand: you decide first, then you see what the grader said. */
 export function Judge() {
   const [answers, setAnswers] = useState<Record<string, boolean>>({});
   const { comments } = example;
   const answered = Object.keys(answers).length;
-  const agreed = comments.filter((c) => c.id in answers && answers[c.id] === (c.verdict === "caught")).length;
+  const agreed = comments.filter((c) => c.id in answers && agrees(c, answers[c.id])).length;
 
   return (
     <div className="grid grid-cols-1 overflow-hidden rounded-card border border-border bg-surface-bright shadow-[0_1.5rem_3rem_-1.5rem_rgb(0_0_0/0.35)] lg:grid-cols-[5fr_7fr]">
@@ -83,10 +87,15 @@ export function Judge() {
                 </div>
                 <div aria-live="polite">
                   {answer !== undefined && (
-                    <p className="mt-3 flex items-start gap-3 text-[15px] leading-7">
+                    <div className="mt-3 text-[15px] leading-7 sm:flex sm:items-start sm:gap-3">
                       <Verdict kind={comment.verdict} />
-                      {comment.why}
-                    </p>
+                      <p className="mt-1.5 sm:mt-0">
+                        <span className="font-semibold">
+                          {agrees(comment, answer) ? "The grader agrees with you." : "The grader disagrees."}
+                        </span>{" "}
+                        {comment.why}
+                      </p>
+                    </div>
                   )}
                 </div>
               </li>

@@ -31,7 +31,7 @@ export const example = {
       place: "on line 20",
       text: "A 100 euro order gets 2 euros of tax. That can't be right.",
       verdict: "caught",
-      why: "It doesn't say why it happens, but it is this bug.",
+      why: "The comment doesn't say why it happens, but it's this bug.",
     },
     {
       id: "run1-c2",
@@ -39,7 +39,7 @@ export const example = {
       place: "on line 12",
       text: "Please move this into a settings file.",
       verdict: "other",
-      why: "It's on the right line, but it's about something else.",
+      why: "The comment is on the right line, but it's about something else.",
     },
     {
       id: "run1-c3",
@@ -47,7 +47,7 @@ export const example = {
       place: "in the summary",
       text: "This change adds a tax rate and uses it for new orders.",
       verdict: "other",
-      why: "It only says what the change does.",
+      why: "The comment only says what the change does.",
     },
     {
       id: "run2-c1",
@@ -55,7 +55,7 @@ export const example = {
       place: "on line 20",
       text: "Please check this calculation again.",
       verdict: "close",
-      why: "It's the right place, but it never says that something is wrong.",
+      why: "The comment is in the right place, but it never says that something is wrong.",
     },
     {
       id: "run3-c1",
@@ -63,7 +63,7 @@ export const example = {
       place: "in the summary",
       text: "TAX_RATE in shop/tax.py is 2%, but the tax is 20%.",
       verdict: "caught",
-      why: "It isn't on the line itself, and that's fine. It names the bug.",
+      why: "The comment isn't on the line itself, and that's fine. It names the bug.",
     },
   ] satisfies { id: string; run: number; place: string; text: string; verdict: Verdict; why: string }[],
   result: "The bug was caught in 2 of 3 reviews, so it counts as caught.",
