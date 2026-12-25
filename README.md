@@ -13,7 +13,8 @@ The website for my freelance work in LLM coding-agent evaluation: what I do for 
 - **Brown and honey theme, light and dark:** Material You style, with tonal cards, pill buttons and Google Sans Flex. The toggle follows the system setting by default.
 - **Responsive:** a horizontally scrolling section bar on phones and tablets, inline links on desktop.
 - **Resume download:** the current resume PDF is linked from the header, the hero and the contact panel.
-- **Link previews and SEO:** Open Graph and Twitter card image, canonical URL and Person structured data.
+- **FlacDeck's page:** [engineeredbyankit.in/app/flacdeck](https://engineeredbyankit.in/app/flacdeck/) is the home of my Mac music player. Pick a song and the page takes the colour of its cover. The download button asks GitHub for the newest DMG, so a new release needs no change here.
+- **Link previews and SEO:** Open Graph and Twitter card image, canonical URL and structured data on both pages, plus `robots.txt` and `sitemap.xml`.
 - **Accessible:** semantic headings, skip link, visible focus, AA contrast in both themes.
 - **Static export:** `next build` writes a fully static site to `dist/`.
 
@@ -37,11 +38,15 @@ The website for my freelance work in LLM coding-agent evaluation: what I do for 
 
 ```
 portfolio-website/
-├── app/                    # Layout, page, global styles, favicon
+├── app/                    # Layout, pages, global styles, favicon
+│   ├── app/flacdeck/       # FlacDeck's page (/app/flacdeck/), its icon and link preview image
 │   ├── globals.css         # Colour tokens for both themes, buttons, chips, rig animation
 │   ├── layout.tsx          # Fonts, metadata, theme provider
-│   └── page.tsx            # Page and Person structured data
+│   ├── page.tsx            # Home page and Person structured data
+│   ├── robots.ts           # robots.txt
+│   └── sitemap.ts          # sitemap.xml, a new page needs a line here
 ├── components/
+│   ├── flacdeck/           # The parts of FlacDeck's page: songs, windows, download button, pictures
 │   ├── icons.tsx           # Custom SVG icons (LinkedIn, GitHub, Spotify, Instagram)
 │   ├── portfolio.tsx       # Page shell: header, sections, footer
 │   ├── site-header.tsx     # Sticky header with section nav, theme toggle and resume button
@@ -51,7 +56,8 @@ portfolio-website/
 │   ├── sections/           # Hero, Services, Results, Experience, Skills, Hobbies, Contact
 │   └── ui/section.tsx      # Shared section heading
 ├── lib/
-│   └── content.ts          # All the text on the site
+│   ├── content.ts          # All the text on the home page
+│   └── flacdeck.ts         # The text on FlacDeck's page, its links and the release
 ├── public/
 │   ├── Ankit_Kumar_Choudhary_Resume.pdf
 │   ├── headshot.webp
@@ -143,6 +149,7 @@ https://engineeredbyankit.in/
 ## Customisation
 
 - **Content:** edit `lib/content.ts` to update the services, results, experience, skills, education, hobbies and links.
+- **FlacDeck's page:** edit `lib/flacdeck.ts` for the text and `components/flacdeck/songs.ts` for the songs and their colours.
 - **Headshot:** replace `public/headshot.webp`.
 - **Resume:** replace `public/Ankit_Kumar_Choudhary_Resume.pdf`.
 - **Colours:** the light and dark tokens are at the top of `app/globals.css`.

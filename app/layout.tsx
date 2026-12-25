@@ -83,6 +83,8 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
+      // Smooth scrolling is only for links within a page. With this, a new page opens at the top right away.
+      data-scroll-behavior="smooth"
       className={`${googleSansFlex.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">

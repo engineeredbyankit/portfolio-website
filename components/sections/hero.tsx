@@ -3,6 +3,7 @@ import { Download, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { TestRig } from "@/components/test-rig";
 import { mailto, profile, site } from "@/lib/content";
+import headshot from "@/public/headshot.webp";
 
 export function Hero() {
   return (
@@ -12,7 +13,7 @@ export function Hero() {
           <div className="lg:col-span-7">
             <div className="flex items-center gap-4">
               <Image
-                src="headshot.webp"
+                src={headshot}
                 alt={`Portrait of ${profile.name}`}
                 width={112}
                 height={112}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { InstagramIcon, SpotifyIcon } from "@/components/icons";
 import { hobbies } from "@/lib/content";
 import { Section } from "@/components/ui/section";
@@ -26,6 +27,13 @@ export function HobbiesSection() {
           <p className="mt-3 leading-7 text-muted-foreground">
             <span className="font-semibold text-foreground">On repeat: </span>
             {hobbies.audio.artists.join(", ")}
+          </p>
+          <p className="mt-3 leading-7 text-muted-foreground">
+            <span className="font-semibold text-foreground">Made by me: </span>
+            <Link href={hobbies.audio.player.path} className="text-link font-semibold">
+              {hobbies.audio.player.name}
+            </Link>
+            , {hobbies.audio.player.text}.
           </p>
           <a
             href={hobbies.audio.link}

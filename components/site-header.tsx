@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Download } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { profile, site } from "@/lib/content";
+import headshot from "@/public/headshot.webp";
 
 export const navItems = [
   { id: "services", label: "Services" },
@@ -70,7 +71,7 @@ export function SiteHeader() {
           aria-label={`${profile.name}, back to top`}
         >
           <Image
-            src="headshot.webp"
+            src={headshot}
             alt=""
             width={64}
             height={64}

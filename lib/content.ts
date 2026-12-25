@@ -284,6 +284,7 @@ export const hobbies = {
     description:
       "A devoted listener of classic retro tracks and an enthusiast for high-fidelity gear, from precision-tuned IEMs to dedicated DAC setups. I also write Urdu poetry and ghazals, lose myself in books, and experiment in the kitchen whenever I need a creative reset.",
     artists: ["Mohammed Rafi", "Kishore Kumar", "Lata Mangeshkar", "Mukesh"],
+    player: { name: "FlacDeck", path: "/app/flacdeck/", text: "a free hi-res music player for the Mac" },
     link: "https://open.spotify.com/playlist/75jiwp9Aoz5l7R2VzmwQSr?si=8512948f50bd4903",
     linkLabel: "Listen on Spotify",
   },
