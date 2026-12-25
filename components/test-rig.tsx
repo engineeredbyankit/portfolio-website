@@ -11,7 +11,7 @@ import { verification } from "@/lib/content";
  */
 export function TestRig() {
   return (
-    <figure className="dark rounded-card bg-background p-6 text-foreground sm:p-7">
+    <figure className="dark rounded-card bg-background p-6 text-foreground sm:p-7 [html.dark_&]:bg-surface">
       <figcaption className="text-lg font-semibold">{verification.title}</figcaption>
       <p className="mt-3 inline-flex rounded-lg bg-surface-high px-3 py-1.5 font-mono text-[13px] leading-5 text-muted-foreground">
         <span aria-hidden="true">$&nbsp;</span>

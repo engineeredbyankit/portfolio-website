@@ -18,7 +18,6 @@ export const metadata: Metadata = {
   title: flacdeck.title,
   description: flacdeck.description,
   applicationName: flacdeck.name,
-  keywords: null, // the home page's don't fit here
   alternates: { canonical: flacdeck.url },
   openGraph: {
     type: "website",

@@ -1,33 +1,40 @@
 export const site = {
   url: "https://engineeredbyankit.in/",
-  title: "Ankit Kumar Choudhary · Freelance LLM coding-agent evaluation",
+  title: "Ankit Kumar Choudhary: freelance evals for AI coding agents",
   description:
-    "Freelance LLM coding-agent evaluation engineer. I build SWE-bench-style tasks from real bugs in real codebases, with hidden tests that pass correct fixes and catch wrong ones, and I audit graders and review agent trajectories.",
-  resume: "Ankit_Kumar_Choudhary_Resume.pdf",
+    "I'm a freelance engineer who tests AI coding agents. I build SWE-bench-style tasks from real bugs, with hidden tests that pass correct fixes and catch wrong ones, and I check graders, rubrics and agent runs.",
+  resume: "/Ankit_Kumar_Choudhary_Resume.pdf",
 };
 
 export const profile = {
   name: "Ankit Kumar Choudhary",
-  headline: "LLM Coding-Agent Evaluation Engineer",
-  role: "LLM coding-agent evaluation engineer, freelance",
-  statement: ["Hard tasks.", "Honest tests."],
-  valueProp:
-    "I build SWE-bench-style tasks from real bugs in real codebases, with hidden tests that pass correct fixes and catch wrong ones. For teams training and evaluating coding agents.",
-  availability: "Taking on new evaluation projects",
-  background: "Before this: three years building backend systems at",
-  location: "Bengaluru, India",
+  jobTitle: "Software Engineer, AI Code Evaluation",
   phone: "+91-7067423108",
   email: "ankit@engineeredbyankit.in",
-  emailSubject: "Evaluation project",
   linkedin: "https://www.linkedin.com/in/engineeredbyankit/",
   github: "https://github.com/engineeredbyankit",
   instagram: "https://instagram.com/sukoonkimehfil",
-  previously: ["Goldman Sachs", "Spinny"],
+  spotify: "https://open.spotify.com/playlist/75jiwp9Aoz5l7R2VzmwQSr?si=8512948f50bd4903",
 };
 
-export const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(profile.emailSubject)}`;
+export const mailto = `mailto:${profile.email}?subject=${encodeURIComponent("Evaluation project")}`;
 
-/** The three checks every task passes before it ships (the hero's test rig). */
+export const nav = [
+  { label: "What I do", href: "/#services" },
+  { label: "Projects", href: "/#projects" },
+  { label: "About", href: "/about/" },
+  { label: "Contact", href: "#contact" },
+];
+
+/* Home page */
+
+export const hero = {
+  title: ["Hard tasks.", "Honest tests."],
+  text: "I'm Ankit, a freelance engineer who tests AI coding agents. I build SWE-bench-style tasks from real bugs in real codebases, with hidden tests that pass correct fixes and catch wrong ones.",
+  availability: "Taking on new evaluation projects",
+};
+
+/** The three checks every task passes before it ships (the panel in the hero). */
 export const verification = {
   title: "How every task is checked",
   command: "pytest tests/hidden",
@@ -41,256 +48,138 @@ export const verification = {
 
 export const services = {
   title: "What I do for AI teams",
-  intro:
-    "Take one piece or the whole job, from finding the bug to the final review. Every task is checked the three ways shown above before it reaches you.",
+  intro: "Take one part or the whole job, from finding the bug to the final review.",
   items: [
     {
-      title: "Coding-agent tasks",
-      summary:
-        "SWE-bench-style tasks mined from real upstream bugs in open-source Python and Java codebases of up to 355k lines.",
-      deliverables: [
-        "A Docker environment pinned to the exact upstream commit",
-        "Hidden fail-to-pass and regression tests that check behaviour, not one implementation",
-        "A reference solution",
-        "Proof that the starting code fails, the reference passes and plausible wrong fixes fail",
-      ],
+      title: "Coding tasks for agents",
+      text: "Made from real bugs in open source Python and Java projects. You get a pinned Docker environment, hidden tests, a reference solution and proof that wrong fixes fail.",
     },
     {
       title: "Grader and rubric audits",
-      summary:
-        "I look for the shortcuts an agent could take and close them before they skew your numbers.",
-      deliverables: [
-        "Hardened tests and rubrics, like the fix that stopped a skip-every-test exploit from passing",
-        "A review of your existing tasks and rubrics. One review caught errors in 7 of 12 rubrics",
-        "A written list of what's wrong and how to fix it",
-      ],
+      text: "I look for the shortcuts an agent could take and close them before they skew your numbers. One grader let an agent pass by skipping every test, and after my fix that fails. In another review I found mistakes in 7 of 12 rubrics.",
     },
     {
-      title: "Trajectory review",
-      summary:
-        "I read agent runs step by step and grade them against your rubric, with checks for claims the agent made up.",
-      deliverables: [
-        "Graded trajectories",
-        "Notes on where and why the agent went wrong",
-        "Flags for broken tests or data, like a run I threw out because its hidden test used the wrong seed data",
-      ],
+      title: "Reviews of agent runs",
+      text: "I go through a run step by step, with every command, edit and claim, and write down where it went wrong and why. I also compare models on the same task, with a written reason for every pick.",
     },
     {
-      title: "Long-horizon evaluations",
-      summary:
-        "Multi-turn tasks and full builds from a written spec, tested every turn with probe tests, kill -9 crash tests and fault injection.",
-      deliverables: [
-        "Multi-turn tasks on Django, SQLAlchemy, Kafka Streams and Kysely (TypeScript)",
-        "Full systems built from my own specs, like a CalDAV sync bridge and a stock exchange",
-        "Turn-by-turn test results",
-      ],
+      title: "Long builds",
+      text: "Whole systems from a written spec, over many turns, with crash tests and planted bugs along the way. An on-call platform I built with an AI model got 60,000 alerts while its workers were killed 2,236 times, and no on-call page was lost or sent twice.",
     },
   ],
+  sofar: "So far that's 30+ verified task versions, the largest in a codebase with 355k lines.",
 };
 
-export const results = {
-  title: "Results so far",
-  items: [
-    { label: "Verified evaluation tasks", value: "~30, over ~70 agent trials" },
-    { label: "Largest codebase", value: "355k lines" },
-    { label: "Environment build time", value: "Under 15 minutes" },
-    { label: "Rubric errors caught in one review", value: "7 of 12" },
-    { label: "Benchmark sped up by an OpenBLAS fix", value: "7.5 s to 0.45 s" },
-    { label: "Throughput at Goldman Sachs", value: "120 TPS at 70 ms P99" },
-    { label: "Saved at Spinny", value: "~$150K (₹1.3 Cr) a quarter" },
-    { label: "Codeforces", value: "Expert, 1800+" },
-  ],
+export const projects = {
+  title: "Things I've built",
+  grader: {
+    text: "AI tools review a lot of code now, but how many of the real bugs do they find? This tool checks which known bugs a reviewer caught, and which ones they missed.",
+    action: "Try it on an example",
+  },
+  flacdeck: {
+    text: "A free FLAC and hi-res music player for the Mac. It plays your files untouched, folder by folder, and takes its colours from the song.",
+    action: "Get FlacDeck",
+  },
 };
 
-export type Experience = {
-  role: string;
-  org: string;
-  detail?: string;
-  period: string;
-  kind?: "break";
-  highlights: { label?: string; text: string }[];
-  tech?: string[];
-};
-
-export const experienceIntro =
-  "Evaluation work for frontier coding agents, after three years of production backend engineering. That background is why my tasks test what actually breaks in real systems.";
-
-export const experiences: Experience[] = [
-  {
-    role: "LLM Coding-Agent Evaluation Engineer",
-    org: "Freelance",
-    detail: "Contract, remote",
-    period: "Oct 2026 – Present",
-    highlights: [
-      {
-        label: "Task authoring",
-        text: "Authored ~30 verified SWE-bench-style tasks for frontier AI models on real open-source Python and Java codebases (up to 355k lines), validated across ~70 agent trials.",
-      },
-      {
-        label: "Problem design",
-        text: "Mined real upstream bugs (time-zone offsets, iCal recurrence, lock TTL and ownership), ported a 33-commit Redis Cluster PR onto a newer master, built shutdown-race and clock-migration tasks.",
-      },
-      {
-        label: "Reproducible environments",
-        text: "Built Docker environments pinned to exact upstream commits, with PostgreSQL, Redis and a 3-node Redis Cluster; every environment builds in under 15 minutes.",
-      },
-      {
-        label: "Deterministic verifiers",
-        text: "Wrote hidden fail-to-pass and regression tests (pytest) that check behavior, not one implementation: my reference and other correct solutions pass, wrong or partial fixes fail.",
-      },
-      {
-        label: "Anti-reward-hacking",
-        text: "Hardened graders so a skip-every-test exploit that passed the old grader now fails; fixed OpenBLAS oversubscription in emulated containers, cutting a benchmark from 7.5 s to 0.45 s.",
-      },
-      {
-        label: "Flagging and QA",
-        text: "Discarded a run whose hidden test used the wrong database's seed data (every correct answer scored 0) and fixed the test; as QA reviewer, caught errors in 7 of 12 rubrics on a peer submission.",
-      },
-      {
-        label: "Long-horizon evaluation",
-        text: "Designed multi-turn tasks on Django, SQLAlchemy, Kafka Streams and Kysely (TypeScript) and led long builds of full systems from my own specs (CalDAV sync bridge, stock exchange), testing every turn by hand with probe tests, kill -9 crash tests and fault injection.",
-      },
-    ],
-    tech: ["Docker", "pytest", "Python", "Java", "Redis Cluster", "PostgreSQL", "Harbor", "OpenCode", "mini-swe-agent"],
-  },
-  {
-    role: "Career break",
-    org: "Upskilling in LLM coding agents",
-    period: "May 2025 – Oct 2026",
-    kind: "break",
-    highlights: [
-      { text: "Took planned time off for a personal health matter, now back at work full-time." },
-      {
-        text: "Upskilled in LLM coding agents, agent evaluation tooling and system design, which led directly to my current evaluation contract work.",
-      },
-    ],
-  },
-  {
-    role: "Software Developer II (SDE-2)",
-    org: "Spinny",
-    detail: "Gurugram",
-    period: "Dec 2024 – May 2025",
-    highlights: [
-      {
-        label: "Anomaly detection",
-        text: "Designed a distributed pipeline over call and activity logs from 2,500+ field inspectors, with Redis deduplication and real-time fraud alerts.",
-      },
-      {
-        label: "Impact",
-        text: "Flagged 300+ anomalies a month, cut lead leakage by 22% and saved ₹1.3 Cr (~$150K) per quarter.",
-      },
-      {
-        label: "Cost prediction",
-        text: "Built a parts and labor cost engine for 5,000+ daily inspections using a Camunda BPM issue-probability matrix, cutting manual effort by 85%.",
-      },
-    ],
-    tech: ["Python", "Django", "MongoDB", "Redis", "Firebase", "Pandas", "Camunda BPM"],
-  },
-  {
-    role: "Software Developer",
-    org: "Goldman Sachs",
-    detail: "Bengaluru",
-    period: "Jun 2022 – Aug 2024",
-    highlights: [
-      {
-        label: "Event-driven capture",
-        text: "Designed a prospect-capture microservice on MongoDB Change Streams (CDC) and Kafka, raising customer engagement by 23%.",
-      },
-      {
-        label: "Performance and security",
-        text: "Sustained 120 TPS at 70 ms P99 through connection pooling, indexing and @Async, with AES-256 PII encryption and Resilience4j.",
-      },
-      {
-        label: "Distributed rendering",
-        text: "Scaled a statement-generation service across 10 Hazelcast nodes to 280 PDFs per second.",
-      },
-      {
-        label: "Release platform",
-        text: "Built an internal APK distribution system on AWS S3 handling 50+ releases a month with zero downtime and 200 ms version checks.",
-      },
-    ],
-    tech: ["Java", "Spring Boot", "MongoDB", "Kafka", "Redis", "Hazelcast", "Resilience4j", "AWS S3"],
-  },
-];
-
-export const skills = [
-  {
-    category: "AI evaluation",
-    items: [
-      "LLM coding-agent evaluation",
-      "SWE-bench-style task authoring",
-      "RLHF data",
-      "Agent trajectory analysis",
-      "Rubric design",
-      "Reward-hacking detection",
-      "Code review",
-      "Prompt design",
-      "Harbor",
-      "OpenCode",
-      "mini-swe-agent",
-    ],
-  },
-  {
-    category: "Languages",
-    items: ["Python", "Java", "C++", "SQL"],
-  },
-  {
-    category: "Backend",
-    items: [
-      "Spring Boot",
-      "Django",
-      "Flask",
-      "Microservices",
-      "REST APIs",
-      "Event-driven architecture",
-      "Concurrency",
-      "System design",
-    ],
-  },
-  {
-    category: "Data and infrastructure",
-    items: ["Docker", "PostgreSQL", "MongoDB", "Redis", "Kafka", "Hazelcast", "Firebase", "AWS S3", "Git", "pytest"],
-  },
-];
-
-export const education = {
-  degree: "B.Tech, Computer Science and Engineering",
-  school: "National Institute of Technology, Patna",
-  period: "2018 – 2022",
-};
-
-export const recognition = [
-  {
-    title: "Codeforces Expert",
-    text: "Competitive programming rating of 1800+.",
-  },
-  {
-    title: "₹1.3 Cr saved per quarter",
-    text: "Anomaly-detection system at Spinny that cut lead leakage by 22%.",
-  },
-];
-
-export const hobbies = {
-  title: "Off the clock",
-  music: {
-    title: "Guitar, piano, ukulele, cajon and vocals",
-    description:
-      "Music is my favourite escape. I play guitar, piano, ukulele and cajon, but singing is where I truly express myself. From acoustic jams to soulful stage performances, I love creating moments that resonate.",
-    link: "https://instagram.com/sukoonkimehfil",
-    linkLabel: "Follow on Instagram",
-  },
-  audio: {
-    title: "Retro, hi-fi and the written word",
-    description:
-      "A devoted listener of classic retro tracks and an enthusiast for high-fidelity gear, from precision-tuned IEMs to dedicated DAC setups. I also write Urdu poetry and ghazals, lose myself in books, and experiment in the kitchen whenever I need a creative reset.",
-    artists: ["Mohammed Rafi", "Kishore Kumar", "Lata Mangeshkar", "Mukesh"],
-    player: { name: "FlacDeck", path: "/app/flacdeck/", text: "a free hi-res music player for the Mac" },
-    link: "https://open.spotify.com/playlist/75jiwp9Aoz5l7R2VzmwQSr?si=8512948f50bd4903",
-    linkLabel: "Listen on Spotify",
-  },
+export const background = {
+  text: "Before this I spent three years on backend systems at Goldman Sachs and Spinny. One service made 280 PDFs a second across 10 nodes. Another one caught sales leads that were passed on without permission, and that saved about $150K a quarter.",
 };
 
 export const contact = {
   title: "Tell me what you're evaluating.",
   text: "Send a short note about the models, the codebases and what you need measured. I'm in Bengaluru and work remotely.",
+};
+
+/* About page */
+
+export const about = {
+  title: "About Ankit Kumar Choudhary, backend engineer in AI evaluation",
+  description:
+    "Backend engineer from Bengaluru. Built production services at Goldman Sachs and Spinny, and now writes coding problems for AI agents and reviews their code. Experience, skills and resume.",
+  heading: "I'm Ankit, a backend engineer from Bengaluru.",
+  text: "I built production services at Goldman Sachs and Spinny in Java, Spring Boot, Python and Django. Now I work freelance and remotely. I write coding problems for AI agents and check their code for missed edge cases, weak tests and claims they can't prove.",
+};
+
+export const experience = [
+  {
+    role: "Software Engineer, AI Code Evaluation",
+    place: "Freelance, remote",
+    period: "Oct 2026 – Present",
+    points: [
+      "Wrote 30+ verified coding task versions on real open source projects, each with requirements, a pinned Docker environment, hidden tests and a reference solution. Checked that wrong fixes fail and the reference passes.",
+      "Graded model-written code on edge cases, patch scope and whether the tests check what they claim, and compared models on the same task, with written reasons for every pick.",
+      "Built full applications with the latest AI models as part of testing them. One example, a self-hosted on-call and alerting platform, passed 20 of 20 chaos runs with 60,000 alerts and 2,236 worker kills, and no on-call page was lost or sent twice.",
+      "Closed a grader loophole that let an agent pass by skipping every test, and fixed a thread oversubscription problem in the test environment, which cut a benchmark from 7.5 s to 0.45 s.",
+      "Reviewed other contributors' tasks and flagged unfair tests, leaked answers and unclear instructions.",
+    ],
+    tools: "Python, FastAPI, PostgreSQL, Redis Streams, TypeScript, React, Docker, pytest",
+  },
+  {
+    role: "Software Developer II",
+    place: "Spinny, Gurugram",
+    period: "Dec 2024 – May 2025",
+    points: [
+      "Designed a distributed system that analyses call logs from 2,500 inspectors to catch unauthorised lead transfers. It caught 300+ cases a month, cut leakage by 22% and saved ₹1.3 Cr (about $150K) a quarter.",
+      "Automated part and labour cost calculation for 5,000+ daily inspections, which cut manual effort by 85% and made pricing more consistent.",
+    ],
+    tools: "Python, Django, MongoDB, Redis, Firebase, Pandas",
+  },
+  {
+    role: "Software Developer",
+    place: "Goldman Sachs, Bengaluru",
+    period: "Jun 2022 – Aug 2024",
+    note: "Interned there in 2021 and 2022",
+    points: [
+      "Scaled a statement-generation service across 10 nodes with distributed caching to produce 280 PDFs a second, which improved efficiency by 30%.",
+      "Built a secure internal app distribution system for banking employees, handling 50+ releases a month with zero deployment downtime and 200 ms version-check APIs.",
+      "Co-designed and built a prospect capture service handling 120 transactions a second at 70 ms P99, which raised customer engagement by 23%.",
+    ],
+    tools: "Java, Spring Boot, Kafka, Hazelcast, SQL, AWS S3",
+  },
+];
+
+export const skills = [
+  { title: "Languages", items: ["Java", "Python", "C++", "TypeScript", "SQL"] },
+  {
+    title: "Backend",
+    items: [
+      "Spring Boot",
+      "Django",
+      "FastAPI",
+      "Flask",
+      "SQLAlchemy",
+      "Kafka",
+      "Redis",
+      "Hazelcast",
+      "PostgreSQL",
+      "MongoDB",
+    ],
+  },
+  { title: "Tools and frontend", items: ["Docker", "AWS S3", "Git", "pytest", "React"] },
+  {
+    title: "Engineering",
+    items: ["System design", "distributed systems", "distributed caching", "code review", "test design"],
+  },
+  {
+    title: "AI evaluation",
+    items: ["Problem and rubric writing", "reference solutions", "code grading", "model comparison"],
+  },
+];
+
+export const education = [
+  {
+    title: "B.Tech, Computer Science and Engineering",
+    text: "National Institute of Technology, Patna, 2018\u00a0–\u00a02022",
+  },
+  { title: "Codeforces Expert", text: "Rating 1800+" },
+];
+
+export const offTheClock = {
+  title: "Off the clock",
+  music:
+    "Music is my favourite escape. I play guitar, piano, ukulele and cajon, but singing is where I truly express myself, at home and on stage.",
+  listening:
+    "I listen to old Hindi songs, mostly Mohammed Rafi, Kishore Kumar, Lata Mangeshkar and Mukesh, on good IEMs and a DAC. For that I made my own player,",
+  rest: "I also write Urdu poetry and ghazals, read a lot, and try things in the kitchen when I need a break.",
 };

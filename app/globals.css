@@ -20,10 +20,6 @@
   --color-pass-soft: var(--pass-soft);
   --color-fail: var(--fail);
   --color-fail-soft: var(--fail-soft);
-  --color-contact: var(--contact);
-  --color-on-contact: var(--on-contact);
-  --color-contact-muted: var(--contact-muted);
-  --color-contact-email: var(--contact-email);
   --font-sans: var(--font-gsf);
   --font-mono: var(--font-jetbrains);
 }
@@ -53,13 +49,6 @@
   --pass-soft: #dcebd3;
   --fail: #b3261e;
   --fail-soft: #f9dedc;
-  --contact: #f2c14e;
-  --on-contact: #2b1d13;
-  --contact-muted: #5c4521;
-  --contact-email: #2b1d13;
-  --contact-button: #2b1d13;
-  --on-contact-button: #fcf8f2;
-  --contact-outline: #8a6a2a;
 }
 
 /* Dark: espresso surfaces, warm white text, the same honey. */
@@ -81,13 +70,6 @@
   --pass-soft: #2c4428;
   --fail: #f2b8b5;
   --fail-soft: #5a1f1b;
-  --contact: #33281b;
-  --on-contact: #f2e7da;
-  --contact-muted: #cbb9a6;
-  --contact-email: #f2c14e;
-  --contact-button: #f2c14e;
-  --on-contact-button: #2b1d13;
-  --contact-outline: #9a8875;
 }
 
 html {
@@ -129,6 +111,57 @@ dt {
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
+}
+
+/* The top of a page is one flat colour, and something real hangs over its lower edge: the test
+   panel at home, the example on the grader's page, a photo on the about page. */
+.field {
+  --hang: 5rem;
+  margin-top: -1px;
+  background: linear-gradient(var(--field) 0 0) no-repeat;
+  background-size: 100% calc(100% - var(--hang));
+}
+
+.field-honey {
+  --field: #f2c14e;
+  --ink: #2b1d13;
+  --soft: #57401b;
+}
+
+.field-green {
+  --field: #2f4f2d;
+  --ink: #f3f8ee;
+  --soft: #c6d8bd;
+}
+
+.field-espresso {
+  --field: #2b1d13;
+  --ink: #fbf3e8;
+  --soft: #d6c3ae;
+}
+
+.dark .field-honey {
+  --field: #3a2a17;
+  --ink: #f8ead6;
+  --soft: #d9c4a4;
+}
+
+.dark .field-green {
+  --field: #263f25;
+}
+
+.dark .field-espresso {
+  --field: #2d211a;
+}
+
+/* Everything that sits on the colour uses its ink. */
+.on-field {
+  --foreground: var(--ink);
+  --muted-foreground: var(--soft);
+  --primary: var(--ink);
+  --border: color-mix(in srgb, var(--ink) 24%, transparent);
+  --outline: color-mix(in srgb, var(--ink) 58%, transparent);
+  color: var(--ink);
 }
 
 @layer components {
@@ -194,22 +227,14 @@ dt {
     background: color-mix(in oklab, var(--foreground) 7%, transparent);
   }
 
-  .btn-contact {
-    background: var(--contact-button);
-    color: var(--on-contact-button);
+  /* On a colour: the ink is the button. */
+  .btn-ink {
+    background: var(--ink);
+    color: var(--field);
   }
 
-  .btn-contact:hover {
-    background: color-mix(in oklab, var(--contact-button) 86%, var(--contact));
-  }
-
-  .btn-contact-outlined {
-    border: 1px solid var(--contact-outline);
-    color: var(--on-contact);
-  }
-
-  .btn-contact-outlined:hover {
-    background: color-mix(in oklab, var(--on-contact) 8%, transparent);
+  .btn-ink:hover {
+    background: color-mix(in oklab, var(--ink) 86%, var(--field));
   }
 
   .icon-btn {
@@ -230,21 +255,6 @@ dt {
   .icon-btn:hover {
     border-color: var(--outline);
     background: color-mix(in oklab, var(--foreground) 7%, transparent);
-  }
-
-  /* Material 3 chips have small corners, not full pills. */
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 2rem;
-    padding: 0.25rem 0.75rem;
-    border-radius: 0.5rem;
-    border: 1px solid var(--border);
-    font-size: 0.875rem;
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--foreground);
   }
 
   .text-link {
@@ -314,13 +324,4 @@ dt {
       animation: none;
     }
   }
-}
-
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
 }
