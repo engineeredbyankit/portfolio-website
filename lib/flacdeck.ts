@@ -17,6 +17,8 @@ export const flacdeck = {
     "FlacDeck is a free, open source FLAC and hi-res music player for Mac. Bit-perfect, folders first, with synced lyrics and an equalizer. Plays ALAC, MP3 and DSD too.",
   lead: "A free, open source FLAC and hi-res music player for the Mac. It plays your files untouched and takes its colours from the song.",
   needs: "For Macs with Apple silicon and macOS 14 or later.",
+  /** The Homebrew command. Where there's little room it wraps between these two parts. */
+  homebrew: ["brew install --cask", "engineeredbyankit/tap/flacdeck"],
   links: {
     repo,
     latestRelease: "https://api.github.com/repos/engineeredbyankit/flacdeck/releases/latest",
@@ -36,6 +38,8 @@ export const install = {
     { title: "Allow it", text: "Go to System Settings, Privacy & Security, scroll down and click Open Anyway." },
   ],
   after: "You only do this once. After that FlacDeck updates itself, and it asks you before it installs a new version.",
+  homebrew:
+    "If you use Homebrew, this command does step 1 for you. Press y when it asks if you trust it, then go on with step 2.",
 };
 
 export const looks = {

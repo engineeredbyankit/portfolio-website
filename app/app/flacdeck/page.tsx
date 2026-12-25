@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Download } from "@/components/flacdeck/download";
 import styles from "@/components/flacdeck/flacdeck.module.css";
+import { Homebrew } from "@/components/flacdeck/homebrew";
 import gallerySmall from "@/components/flacdeck/pictures/gallery-1180.webp";
 import galleryLarge from "@/components/flacdeck/pictures/gallery-2360.webp";
 import studioSmall from "@/components/flacdeck/pictures/studio-1180.webp";
@@ -91,6 +92,8 @@ export default function FlacDeckPage() {
               ))}
             </ol>
             <p className="mt-9 max-w-2xl leading-7">{install.after}</p>
+            <p className="mt-5 max-w-2xl leading-7 text-muted-foreground">{install.homebrew}</p>
+            <Homebrew className="mt-3" />
           </Section>
 
           <Section id="looks" title={looks.title} intro={looks.intro}>

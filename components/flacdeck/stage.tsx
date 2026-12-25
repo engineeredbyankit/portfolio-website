@@ -9,6 +9,7 @@ import { profile } from "@/lib/content";
 import { flacdeck } from "@/lib/flacdeck";
 import { Download } from "./download";
 import styles from "./flacdeck.module.css";
+import { Homebrew } from "./homebrew";
 import logo from "./pictures/logo.webp";
 import { Shot } from "./shot";
 import { songs } from "./songs";
@@ -57,6 +58,8 @@ export function Stage() {
           </div>
           <div className="shrink-0">
             <Download />
+            <p className="mt-4 hidden text-[15px] leading-6 text-muted-foreground sm:block">Or with Homebrew:</p>
+            <Homebrew className="mt-1 hidden max-w-xs justify-between sm:flex" />
           </div>
         </div>
 
